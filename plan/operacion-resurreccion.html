@@ -160,7 +160,7 @@ p{margin:0 0 12px}
 
 <section class="band">
   <div class="wrap">
-    <h2>El diagnóstico: no hay castigo, cambió el juego</h2>
+    <h2>El diagnóstico: no hay castigo, hubo 2 años de silencio</h2>
     <p class="lead">Revisado el 30 de noviembre en el Estado de la cuenta, las estadísticas de 90 días y la historia de la cuenta.</p>
     <div class="tl" id="timeline"></div>
     <div class="diag">
@@ -170,7 +170,7 @@ p{margin:0 0 12px}
         <li>Sin contenido eliminado ni funciones bloqueadas</li>
         <li>Sin avisos de derechos de autor activos</li></ul>
         <p class="verdict">No hay shadowban.</p></div>
-      <div class="card big"><b>~1%</b><p>de los seguidores ve cada reel: entre 800 y 1.900 personas de 175 mil.</p><p class="sub">Parte de esos 175 mil son bots comprados en 2018, que nunca ven ni reaccionan. En la buena época un reel normal hacía unas 5.000 vistas, y 1 de cada 5 pasaba de 20.000.</p></div>
+      <div class="card big"><b>~1%</b><p>de los seguidores ve cada reel: entre 800 y 1.900 personas de 175 mil.</p><p class="sub">Parte de esos 175 mil son bots comprados en 2018, y muchos de los reales perdieron el interés en casi 2 años sin publicaciones. En la buena época un reel normal hacía unas 5.000 vistas, y 1 de cada 5 pasaba de 20.000.</p></div>
       <div class="card"><h3>Lo que más se comparte</h3><p class="sub">Compartidos por cada 100 vistas, últimos 4 reels</p><div id="shares"></div><p class="sub" style="margin-top:10px">Los ganchos que llevan la contraria y los temas de poder se compartieron entre 30 y 70 veces más que los consejos genéricos.</p></div>
     </div>
     <p class="note">Pendiente: confirmar si la cuenta es de Empresa o de Creador. Instagram no muestra los países de los seguidores, así que el peso de los bots no se puede medir.</p>
@@ -181,9 +181,9 @@ p{margin:0 0 12px}
   <div class="wrap">
     <h2>Por qué está muerta</h2>
     <div class="grid g4" style="margin-top:20px">
-      <div class="card"><div class="n">1</div><h3>Cómo funciona el feed de Instagram</h3><p>Cada reel se enseña primero a un grupo de gente. Si no reacciona, Instagram deja de mostrarlo. Nuestros reels no pasan la prueba: solo un 25–35% de sus vistas viene de gente nueva.</p></div>
-      <div class="card"><div class="n">2</div><h3>Identidad de la cuenta</h3><p>La causa más probable. Desde 2024 Instagram premia lo original y le quita alcance a las cuentas que republican clips de otros. La caída empezó el 24 de septiembre de 2024 y la cuenta vive justo de eso.</p></div>
-      <div class="card"><div class="n">3</div><h3>Silencio</h3><p>Casi 2 meses sin publicar, y una base de seguidores con bots que no reaccionan. El algoritmo olvidó a quién enseñarle la cuenta.</p></div>
+      <div class="card"><div class="n">1</div><h3>Cómo funciona el feed de Instagram</h3><p>Cada reel se enseña primero a un grupo de gente. Si no reacciona, Instagram deja de mostrarlo. Los reels del regreso no pasaron la prueba: solo un 25–35% de sus vistas vino de gente nueva.</p></div>
+      <div class="card"><div class="n">2</div><h3>Identidad de la cuenta</h3><p>Mientras la cuenta estuvo parada, Instagram cambió las reglas: desde 2024 premia lo original y le quita alcance a las cuentas que republican clips de otros. Al volver, la cuenta siguió subiendo justo eso.</p></div>
+      <div class="card"><div class="n">3</div><h3>Silencio</h3><p><b>La causa principal.</b> Casi 2 años sin publicar (octubre 2024 – septiembre 2026), 10 días de regreso y otros 2 meses parada. El algoritmo y buena parte de la audiencia se olvidaron de la cuenta.</p></div>
       <div class="card"><div class="n">4</div><h3>Experimentar</h3><p>Si siempre publicamos lo mismo, nunca sabremos qué funciona. Sin pruebas no hay datos.</p></div>
     </div>
   </div>
@@ -311,7 +311,7 @@ document.getElementById("mascot").innerHTML=`<svg viewBox="0 0 320 260" preserve
 
 const SH=[["«Maquiavelo nos dice»",4.4],["«Te han mentido toda la vida…»",2.0],["«Tres características…»",0.06],["«Ser organizado lo es todo»",0.06]];
 document.getElementById("shares").innerHTML=SH.map((r,i)=>`<div class="sh"><span class="lbl">${r[0]}</span><div class="bar"><i class="${i<2?"top":""}" style="width:${Math.max(1.5,r[1]/4.4*100)}%"></i></div><span class="v">${(r[1]<1?r[1].toFixed(2):r[1].toFixed(1)).replace(".",",")}</span></div>`).join("");
-const TL=[["2017","Nace la cuenta","#9b8aa8"],["2018","Se compran bots (cantidad desconocida)","#e4473c"],["Buena época","~5.000 vistas por reel; 1 de cada 5 pasa de 20.000","#2bb673"],["24 sept 2024","Empieza la caída","#e4473c"],["20 oct 2024","Último reel que funcionó bien","#FFDE3C"],["Oct 2026","Último reel: 1.300–2.900 vistas. Luego, 2 meses de silencio","#9b8aa8"]];
+const TL=[["2017","Nace la cuenta","#9b8aa8"],["2018","Se compran bots (cantidad desconocida)","#e4473c"],["Hasta oct 2024","Buena época: ~5.000 vistas por reel; 1 de cada 5 pasa de 20.000","#2bb673"],["20 oct 2024","Último reel bueno. Empiezan casi 2 años sin publicar","#e4473c"],["24 sept 2026","Regreso: los reels hacen entre 1.300 y 2.900 vistas","#FFDE3C"],["4 oct 2026","Último reel. Otros 2 meses de silencio","#9b8aa8"]];
 document.getElementById("timeline").innerHTML=TL.map(t=>`<div class="st" style="--c:${t[2]}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
 const L=[["var(--g)","Verde: repetir","Al menos el doble de vistas que la mediana, o 2 o más compartidos por cada 100 vistas (el nivel de «Maquiavelo»). Compártelo con seguidores y haz la parte 2."],["var(--y)","Amarillo: retocar","Entre la mediana y el doble. Cambia el gancho o el primer plano y vuelve a probarlo."],["var(--r)","Rojo: descartar","Por debajo de la mediana, o la gente se va antes de 3 segundos. Fuera ese tema o formato esta semana."]];
 document.getElementById("lights").innerHTML=L.map(l=>`<div class="light"><div class="dot" style="background:${l[0]}"></div><div><h3>${l[1]}</h3><p>${l[2]}</p></div></div>`).join("");

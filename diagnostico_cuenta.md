@@ -29,19 +29,24 @@
 ## Historia de la cuenta (dato de la usuaria, 30/11/2026)
 - **2017:** se crea la cuenta.
 - **~2018:** se compran bots o seguidores (cantidad desconocida).
-- **Buena época:** unas **5.000 vistas** por reel, y **1 de cada 5 pasaba de 20.000**.
-- **24 de septiembre de 2024:** empieza la caída (año deducido del dato siguiente, por confirmar).
+- **Hasta octubre de 2024 (buena época):** unas **5.000 vistas** por reel, y **1 de cada 5 pasaba de 20.000**.
 - **20 de octubre de 2024:** último reel que funcionó bien.
+- **De octubre de 2024 al 24 de septiembre de 2026: no se publicó nada (casi 2 años).**
+- **Del 24 de septiembre al 4 de octubre de 2026:** regreso con algunos reels de entre 1.300 y 2.900 vistas.
+- **Desde el 4 de octubre de 2026:** otra vez sin publicar (casi 2 meses).
 - Los clips **nunca** se subieron con marcas de agua.
 - Instagram no le muestra a la usuaria los países ni las ciudades de los seguidores.
 
 ## Conclusión
-1. **Causa principal probable: contenido de "agregador".** La caída tiene fecha (24/09/2024) y no hay sanción. Encaja con el cambio de Instagram de 2024, que premia lo original y le quita alcance a las cuentas que republican clips de otros. Es un cambio de reparto, no una sanción, por eso el Estado de la cuenta sale en verde. **Es una deducción: Instagram no lo confirma para esta cuenta.**
-2. **Lastre de fondo: bots de 2018.** Bajan la tasa de interacción de la cuenta. No es lo que causó la caída de 2024 (con esos mismos bots la cuenta hacía 5.000 vistas), pero pesa. Sin datos de países no se puede medir cuánto.
-3. **Inactividad:** casi 2 meses sin publicar.
+1. **Causa principal: casi 2 años de silencio.** La cuenta no "se cayó" por una sanción: dejó de publicar. En ese tiempo el algoritmo perdió las señales de a quién enseñarle la cuenta, y buena parte de los seguidores reales perdió el interés o dejó de usar Instagram.
+2. **Al volver, la fórmula de antes ya no funcionaba.** Mientras la cuenta estaba parada, Instagram empezó a premiar el contenido original (desde 2024) y a quitarle alcance a las cuentas que republican clips de otros. El regreso fue con ese mismo formato, y los reels no pasaron la prueba con gente nueva (solo un 25–35% de las vistas fue de no seguidores). Además el regreso duró solo 10 días.
+3. **Lastre de fondo: bots de 2018.** Bajan la tasa de interacción. Sin datos de países no se puede medir cuánto.
+4. **Lo que sí funcionó en el regreso:** ganchos que llevan la contraria y temas de poder ("Maquiavelo", "Te han mentido"), que se compartieron entre 30 y 70 veces más.
 
-**Qué implica para el plan:** lo central es la identidad y la originalidad (el personaje, las editoriales, el sello propio en cada clip), y apostar por llegar a gente nueva con reels de prueba en lugar de depender de los seguidores.
+**Qué implica para el plan:**
+- **Constancia por encima de todo.** El plan de 4 semanas solo funciona si no se vuelve a parar. Por eso la Fase 0 deja 9 reels de reserva.
+- **Identidad y originalidad** (el personaje, las editoriales, un sello propio en cada clip), porque la fórmula de clips ajenos ya no basta.
+- **Apostar por gente nueva** con reels de prueba en lugar de depender de los seguidores.
 
 ## Pendiente
 - Confirmar si es cuenta de Empresa o de Creador.
-- Confirmar el año de la caída (2024).
