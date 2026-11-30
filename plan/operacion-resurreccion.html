@@ -108,6 +108,30 @@ p{margin:0 0 12px}
 .hook button:hover{background:var(--pd)}
 .hook button:focus-visible{outline:3px solid var(--y)}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
+.diag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ok{list-style:none;margin:0;padding:0;font-size:15px}
+.ok li{position:relative;padding:7px 0 7px 30px;border-top:1px solid var(--line)}
+.ok li::before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;background:var(--g)}
+.verdict{font-family:Anton,sans-serif;font-size:26px;color:var(--g);margin:12px 0 0}
+.big b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(64px,8vw,96px);color:var(--pk);line-height:1}
+.big p{font-size:17px;font-weight:600}
+.sub{font-size:14px;color:var(--soft)}
+.big p.sub{font-size:14px;font-weight:400}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:2px 8px;align-items:center;font-size:14px;margin-top:8px}
+.sh .lbl{grid-column:1/-1;font-weight:600}
+.sh .bar{height:14px;border-radius:4px;background:var(--line)}
+.sh .bar i{display:block;height:100%;border-radius:4px;background:var(--p)}
+.sh .bar i.top{background:var(--y)}
+.sh .v{font-weight:800;text-align:right;white-space:nowrap}
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 28px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:var(--line)}
+.st{position:relative;padding:32px 12px 0 0}
+.st::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:var(--c);border:4px solid var(--bg)}
+.st b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:21px;line-height:1.1}
+.st span{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.badge{font-size:11px;font-weight:800;background:var(--y);color:#1a1320;border-radius:6px;padding:2px 6px;margin-left:8px;white-space:nowrap}
+@media(max-width:900px){.diag{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr);gap:14px}.tl::before{left:10px;right:auto;top:0;bottom:0;width:4px;height:auto}.st{padding:0 0 0 38px}}
 @media(max-width:980px){.cal{grid-template-columns:minmax(0,1fr)}.wd{display:none}.dayc{min-height:0;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:12px;border-top-width:1px;border-left:6px solid var(--c)}.dayc .dn,.dayc .dw,.dayc .ph{grid-column:1}.dayc .dw{display:block}.dayc ul,.dayc .x{grid-column:2;grid-row:1/span 3}.dayc .x{grid-row:auto}}
 @media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.hero .top,.ideas .top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.g4,.g2,.hooks{grid-template-columns:minmax(0,1fr)}.rule{grid-template-columns:44px minmax(0,1fr)}.rule .k{font-size:34px}.mascot{height:200px}}
@@ -122,8 +146,8 @@ p{margin:0 0 12px}
         <p>Plan de 4 semanas, del 30 de noviembre al 27 de diciembre, para devolverle el pulso a @neuroemprendimiento.ml.</p>
       </div>
       <div class="vitals">
-        <div class="vital"><b>175k</b><span>seguidores que no la ven</span></div>
-        <div class="vital"><b>&lt;1.000</b><span>vistas en 30 días</span></div>
+        <div class="vital"><b>~1%</b><span>de los 175k seguidores ve cada reel</span></div>
+        <div class="vital"><b>1.705</b><span>vistas en los últimos 30 días</span></div>
         <div class="vital"><b>3/día</b><span>reels durante 2 semanas</span></div>
       </div>
     </div>
@@ -136,11 +160,30 @@ p{margin:0 0 12px}
 
 <section class="band">
   <div class="wrap">
+    <h2>El diagnóstico: no hay castigo, cambió el juego</h2>
+    <p class="lead">Revisado el 30 de noviembre en el Estado de la cuenta, las estadísticas de 90 días y la historia de la cuenta.</p>
+    <div class="tl" id="timeline"></div>
+    <div class="diag">
+      <div class="card"><h3>Estado de la cuenta</h3><ul class="ok">
+        <li>Sin límites al alcance: «No se aplican límites al alcance de tu perfil»</li>
+        <li>Puede salirle a no seguidores en Explorar y Reels</li>
+        <li>Sin contenido eliminado ni funciones bloqueadas</li>
+        <li>Sin avisos de derechos de autor activos</li></ul>
+        <p class="verdict">No hay shadowban.</p></div>
+      <div class="card big"><b>~1%</b><p>de los seguidores ve cada reel: entre 800 y 1.900 personas de 175 mil.</p><p class="sub">Parte de esos 175 mil son bots comprados en 2018, que nunca ven ni reaccionan. En la buena época un reel normal hacía unas 5.000 vistas, y 1 de cada 5 pasaba de 20.000.</p></div>
+      <div class="card"><h3>Lo que más se comparte</h3><p class="sub">Compartidos por cada 100 vistas, últimos 4 reels</p><div id="shares"></div><p class="sub" style="margin-top:10px">Los ganchos que llevan la contraria y los temas de poder se compartieron entre 30 y 70 veces más que los consejos genéricos.</p></div>
+    </div>
+    <p class="note">Pendiente: confirmar si la cuenta es de Empresa o de Creador. Instagram no muestra los países de los seguidores, así que el peso de los bots no se puede medir.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
     <h2>Por qué está muerta</h2>
     <div class="grid g4" style="margin-top:20px">
-      <div class="card"><div class="n">1</div><h3>Cómo funciona el feed de Instagram</h3><p>Cada reel se enseña primero a gente que no te sigue. Si se van en los primeros 3 segundos, Instagram deja de mostrarlo y el reel muere ahí.</p></div>
-      <div class="card"><div class="n">2</div><h3>Identidad de la cuenta</h3><p>Instagram ha dicho que prioriza lo original y que recomienda menos las cuentas que solo republican. Hoy los reels no se reconocen como nuestros.</p></div>
-      <div class="card"><div class="n">3</div><h3>Silencio</h3><p>Semanas con pocas señales hacen que el algoritmo olvide a quién enseñarle la cuenta. Hay que volver a entrenarlo con volumen.</p></div>
+      <div class="card"><div class="n">1</div><h3>Cómo funciona el feed de Instagram</h3><p>Cada reel se enseña primero a un grupo de gente. Si no reacciona, Instagram deja de mostrarlo. Nuestros reels no pasan la prueba: solo un 25–35% de sus vistas viene de gente nueva.</p></div>
+      <div class="card"><div class="n">2</div><h3>Identidad de la cuenta</h3><p>La causa más probable. Desde 2024 Instagram premia lo original y le quita alcance a las cuentas que republican clips de otros. La caída empezó el 24 de septiembre de 2024 y la cuenta vive justo de eso.</p></div>
+      <div class="card"><div class="n">3</div><h3>Silencio</h3><p>Casi 2 meses sin publicar, y una base de seguidores con bots que no reaccionan. El algoritmo olvidó a quién enseñarle la cuenta.</p></div>
       <div class="card"><div class="n">4</div><h3>Experimentar</h3><p>Si siempre publicamos lo mismo, nunca sabremos qué funciona. Sin pruebas no hay datos.</p></div>
     </div>
   </div>
@@ -152,7 +195,7 @@ p{margin:0 0 12px}
     <div class="rule" style="margin-top:20px"><div class="k">1</div><div><h3>Volumen</h3><p>3 reels al día durante 2 semanas.</p></div></div>
     <div class="rule"><div class="k">2</div><div><h3>Más reels de prueba</h3><p>Así vamos a ver qué contenido está realmente en tendencia hoy.</p></div></div>
     <div class="rule"><div class="k">3</div><div><h3>Darle identidad a la cuenta</h3><p>El morado de antes ya no llama la atención. Buscamos un estilo nuevo y más llamativo para que la gente reconozca los reels y se quede.</p></div></div>
-    <div class="rule"><div class="k">4</div><div><h3>3 segundos o nada</h3><p>El gancho va en el primer segundo: una frase que contradiga, una promesa concreta o una imagen rara.</p></div></div>
+    <div class="rule"><div class="k">4</div><div><h3>3 segundos o nada</h3><p>El gancho va en el primer segundo. Los que más se compartieron en la cuenta llevan la contraria («Te han mentido…») o hablan de poder (Maquiavelo).</p></div></div>
     <div class="rule"><div class="k">5</div><div><h3>Registrar los datos</h3><p>A las 24 horas cada reel pasa por el semáforo: lo verde se repite, lo rojo se tira.</p></div></div>
   </div>
 </section>
@@ -211,7 +254,7 @@ p{margin:0 0 12px}
     <div>
       <h2>El semáforo de las 24 horas</h2>
       <div id="lights"></div>
-      <p class="note">"Mediana" es el reel típico de las últimas 2 semanas. Al principio cualquier subida cuenta: lo importante es compararnos con nosotros mismos.</p>
+      <p class="note">"Mediana" es el reel típico de las últimas 2 semanas. Punto de partida: unas 1.600 vistas (mediana de los últimos 4 reels). En la buena época eran unas 5.000.</p>
     </div>
   </div>
 </section>
@@ -231,7 +274,7 @@ let st=load();
 const save=()=>{try{localStorage.setItem("or-state",JSON.stringify(st))}catch(e){}};
 
 const P=[
- {n:"Fase 0 · Desfibrilador",d:"30 nov – 2 dic",c:"#9b8aa8",mix:[["0 reels","preparamos la cuenta"]],goal:"Dejar la cuenta lista y con reserva de contenido.",m:["Revisar Configuración → Estado de la cuenta: que pueda recomendarse a no seguidores","Confirmar que es cuenta profesional (la necesitan los reels de prueba)","Renovar la bio: qué gana quien te sigue, en una línea","Dejar 9 reels terminados en reserva"]},
+ {n:"Fase 0 · Desfibrilador",d:"30 nov – 2 dic",c:"#9b8aa8",mix:[["0 reels","preparamos la cuenta"]],goal:"Dejar la cuenta lista y con reserva de contenido.",m:["Revisar el Estado de la cuenta (hecho el 30 nov: sin sanciones)","Pasar la cuenta de Empresa a Creador para tener toda la música","Renovar la bio: qué gana quien te sigue, en una línea","Dejar 9 reels terminados en reserva"]},
  {n:"Fase 1 · Primer latido",d:"3 – 16 dic",c:"#FFDE3C",mix:[["3 reels al día","1 normal + 2 de prueba"],["7:00","prueba · audio + fondo, con gancho nuevo"],["13:00","normal · lo más seguro"],["20:30","prueba · el experimento del día"]],goal:"<b>Meta:</b> probar todos los formatos y las 3 ideas, y encontrar los 2 que suben.",m:["Publicar los 3 reels todos los días","Probar cada formato y cada idea del personaje 2 veces","Probar 2 ganchos distintos del mismo clip","3–5 historias diarias con encuestas para despertar a los seguidores","Apuntar cada reel de prueba en el registro con sus números de las 24 h","1 carrusel cada 2 días <span class=\"opt\">opcional</span>"]},
  {n:"Fase 2 · Pulso estable",d:"17 – 23 dic",c:"#2bb673",mix:[["3 reels al día","2 normales + 1 de prueba"],["13:00 y 20:30","normales · los 2 formatos ganadores"],["7:00","prueba · algo nuevo"]],goal:"<b>Meta:</b> que el reel típico duplique al de la fase 1.",m:["Publicar los 2 ganadores en el feed cada día","Convertir cada ganador en serie (parte 2, mismo gancho, otro orador)","Compartir con seguidores los reels de prueba que salgan en verde","Responder todos los comentarios en la primera hora"]},
  {n:"Fase 3 · A correr",d:"24 – 27 dic",c:"#64158A",mix:[["3 reels al día","2 normales + 1 de prueba, programados"]],goal:"<b>Meta:</b> un ritmo que se aguante solo y el plan de enero listo.",m:["Programar los reels de Nochebuena y Navidad con antelación","Lanzar el capítulo 1 de la serie semanal del personaje","Contactar 1 cuenta afín para una colaboración en enero","Revisión del mes: temas, ganchos, horas y formatos que ganan","Actualizar la skill buscar-clips con lo aprendido"]}];
@@ -243,7 +286,7 @@ bars();
 
 /* calendario: 28 días desde el lunes 30 de noviembre */
 const WD=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
-const F0={0:["Estado de la cuenta","Cuenta profesional"],1:["Renovar la bio","Sesión de identidad"],2:["Terminar la reserva de 9 reels"]};
+const F0={0:["Estado de la cuenta: revisado","Pasar a cuenta de Creador"],1:["Renovar la bio","Sesión de identidad"],2:["Terminar la reserva de 9 reels"]};
 const EXP=["Editorial","Entrevista","Idea 1 · el cerebro abre","Archivo vintage","Idea 2 · el cerebro cierra","Editorial","Idea 3 · sentimientos encontrados","Entrevista","Idea 2 · el cerebro cierra","Stickman","Archivo vintage","Idea 1 · el cerebro abre","Stickman","Idea 3 · sentimientos encontrados"];
 const SPECIAL={6:"Revisión semanal",13:"Revisión semanal",16:"Elegir los 2 ganadores",20:"Revisión semanal",24:"Nochebuena: programado",25:"Navidad: programado",26:"Capítulo 1 del personaje",27:"Revisión del mes y plan de enero"};
 const days=[];
@@ -266,12 +309,16 @@ document.getElementById("formats").innerHTML=F.map(f=>`<div class="card fmt"><sp
 
 document.getElementById("mascot").innerHTML=`<svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="120" cy="236" rx="80" ry="10" fill="#351047"/><g><path d="M52 150c-22-6-30-40-10-58-8-30 22-52 48-40 10-24 50-28 64-6 24-12 56 6 54 34 22 10 24 44 4 58 4 26-26 44-50 34-14 18-48 18-62 2-24 8-52-6-48-24z" fill="#f2a6c9" stroke="#1a1320" stroke-width="5" stroke-linejoin="round"/><path d="M110 70c-6 16 6 26 0 40M150 64c10 14-4 30 6 46M86 118c14-4 24 6 34 0M168 128c10-8 26-2 30 6M120 160c4-10 18-12 26-4" fill="none" stroke="#c46e98" stroke-width="5" stroke-linecap="round"/><circle cx="104" cy="134" r="16" fill="#fff" stroke="#1a1320" stroke-width="4"/><circle cx="150" cy="134" r="16" fill="#fff" stroke="#1a1320" stroke-width="4"/><circle cx="108" cy="137" r="7" fill="#1a1320"/><circle cx="154" cy="137" r="7" fill="#1a1320"/><path d="M114 168q14 12 28 0" fill="none" stroke="#1a1320" stroke-width="5" stroke-linecap="round"/><path d="M78 196l-8 30M168 196l8 30" stroke="#1a1320" stroke-width="6" stroke-linecap="round"/></g><g><rect x="196" y="20" width="118" height="70" rx="18" fill="#FFDE3C" stroke="#1a1320" stroke-width="4"/><path d="M214 88l-22 26 40-26" fill="#FFDE3C" stroke="#1a1320" stroke-width="4" stroke-linejoin="round"/><text x="255" y="50" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" fill="#1a1320">OYE, TÚ.</text><text x="255" y="76" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" fill="#1a1320">SÍ, TÚ.</text></g></svg>`;
 
-const L=[["var(--g)","Verde: repetir","Al menos el doble de vistas que la mediana, o muchos compartidos y guardados. Compártelo con seguidores y haz la parte 2."],["var(--y)","Amarillo: retocar","Entre la mediana y el doble. Cambia el gancho o el primer plano y vuelve a probarlo."],["var(--r)","Rojo: descartar","Por debajo de la mediana, o la gente se va antes de 3 segundos. Fuera ese tema o formato esta semana."]];
+const SH=[["«Maquiavelo nos dice»",4.4],["«Te han mentido toda la vida…»",2.0],["«Tres características…»",0.06],["«Ser organizado lo es todo»",0.06]];
+document.getElementById("shares").innerHTML=SH.map((r,i)=>`<div class="sh"><span class="lbl">${r[0]}</span><div class="bar"><i class="${i<2?"top":""}" style="width:${Math.max(1.5,r[1]/4.4*100)}%"></i></div><span class="v">${(r[1]<1?r[1].toFixed(2):r[1].toFixed(1)).replace(".",",")}</span></div>`).join("");
+const TL=[["2017","Nace la cuenta","#9b8aa8"],["2018","Se compran bots (cantidad desconocida)","#e4473c"],["Buena época","~5.000 vistas por reel; 1 de cada 5 pasa de 20.000","#2bb673"],["24 sept 2024","Empieza la caída","#e4473c"],["20 oct 2024","Último reel que funcionó bien","#FFDE3C"],["Oct 2026","Último reel: 1.300–2.900 vistas. Luego, 2 meses de silencio","#9b8aa8"]];
+document.getElementById("timeline").innerHTML=TL.map(t=>`<div class="st" style="--c:${t[2]}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
+const L=[["var(--g)","Verde: repetir","Al menos el doble de vistas que la mediana, o 2 o más compartidos por cada 100 vistas (el nivel de «Maquiavelo»). Compártelo con seguidores y haz la parte 2."],["var(--y)","Amarillo: retocar","Entre la mediana y el doble. Cambia el gancho o el primer plano y vuelve a probarlo."],["var(--r)","Rojo: descartar","Por debajo de la mediana, o la gente se va antes de 3 segundos. Fuera ese tema o formato esta semana."]];
 document.getElementById("lights").innerHTML=L.map(l=>`<div class="light"><div class="dot" style="background:${l[0]}"></div><div><h3>${l[1]}</h3><p>${l[2]}</p></div></div>`).join("");
 
-const H=["Te han mentido sobre el dinero…","Si haces todo tú solo, no eres responsable: te estás limitando.","Cómo ser un emprendedor exitoso en 60 segundos.","Séneca lo escribió hace 2.000 años y sigue siendo verdad:","Tu cerebro te engaña cada vez que…","Deja de hacer esto si quieres crecer.","La diferencia entre los que lo logran y los que no:","Nadie te explica esto cuando empiezas a emprender."];
+const H=["Te han mentido toda la vida sobre…","Maquiavelo nos dice:","Si haces todo tú solo, no eres responsable: te estás limitando.","Cómo ser un emprendedor exitoso en 60 segundos.","Séneca lo escribió hace 2.000 años y sigue siendo verdad:","Tu cerebro te engaña cada vez que…","Deja de hacer esto si quieres crecer.","La diferencia entre los que lo logran y los que no:","Nadie te explica esto cuando empiezas a emprender."];
 const hk=document.getElementById("hooks");
-hk.innerHTML=H.map((h,i)=>`<div class="hook"><span>${h}</span><button type="button" data-i="${i}">Copiar</button></div>`).join("");
+hk.innerHTML=H.map((h,i)=>`<div class="hook"><span>${h}${i<2?`<span class="badge">probado en la cuenta</span>`:""}</span><button type="button" data-i="${i}">Copiar</button></div>`).join("");
 hk.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(H[b.dataset.i]);b.textContent="Copiado"}catch(err){b.textContent="Selecciónalo"}setTimeout(()=>b.textContent="Copiar",1500)});
 
 const s=document.getElementById("ekg");

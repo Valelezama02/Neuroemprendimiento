@@ -26,9 +26,22 @@
 3. **Inactividad:** casi 2 meses sin publicar.
 4. **Lo que sí funciona: ganchos que contradicen y temas de poder.** "Maquiavelo" y "Te han mentido" tuvieron entre 30 y 70 veces más compartidos por vista que los consejos genéricos ("Tres características", "Ser organizado").
 
-## Pendiente (solo lo sabe la usuaria)
-- Países, ciudades y edades de los seguidores (en la app: Panel profesional → Total de seguidores).
-- Cuándo y cómo empezó la caída, y qué cambió en esa época.
-- El mejor reel de la buena época y sus vistas.
-- Si se borraron publicaciones, si se compraron seguidores o se usaron bots, si los clips llevaban marcas de agua, y cuántas personas o apps tienen acceso a la cuenta.
+## Historia de la cuenta (dato de la usuaria, 30/11/2026)
+- **2017:** se crea la cuenta.
+- **~2018:** se compran bots o seguidores (cantidad desconocida).
+- **Buena época:** unas **5.000 vistas** por reel, y **1 de cada 5 pasaba de 20.000**.
+- **24 de septiembre de 2024:** empieza la caída (año deducido del dato siguiente, por confirmar).
+- **20 de octubre de 2024:** último reel que funcionó bien.
+- Los clips **nunca** se subieron con marcas de agua.
+- Instagram no le muestra a la usuaria los países ni las ciudades de los seguidores.
+
+## Conclusión
+1. **Causa principal probable: contenido de "agregador".** La caída tiene fecha (24/09/2024) y no hay sanción. Encaja con el cambio de Instagram de 2024, que premia lo original y le quita alcance a las cuentas que republican clips de otros. Es un cambio de reparto, no una sanción, por eso el Estado de la cuenta sale en verde. **Es una deducción: Instagram no lo confirma para esta cuenta.**
+2. **Lastre de fondo: bots de 2018.** Bajan la tasa de interacción de la cuenta. No es lo que causó la caída de 2024 (con esos mismos bots la cuenta hacía 5.000 vistas), pero pesa. Sin datos de países no se puede medir cuánto.
+3. **Inactividad:** casi 2 meses sin publicar.
+
+**Qué implica para el plan:** lo central es la identidad y la originalidad (el personaje, las editoriales, el sello propio en cada clip), y apostar por llegar a gente nueva con reels de prueba en lugar de depender de los seguidores.
+
+## Pendiente
 - Confirmar si es cuenta de Empresa o de Creador.
+- Confirmar el año de la caída (2024).
