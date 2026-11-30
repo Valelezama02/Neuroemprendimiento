@@ -1,6 +1,6 @@
 # Neuroemprendimiento — instrucciones para Claude
 
-Este repositorio sirve para revivir la cuenta de Instagram **@neuroemprendimiento.ml**: búsqueda de clips, edición de Reels y plan de publicación. Antes de cualquier tarea, lee:
+Esta carpeta sirve para revivir la cuenta de Instagram **@neuroemprendimiento.ml**: búsqueda de clips, edición de Reels y plan de publicación. Antes de cualquier tarea, lee:
 
 1. `docs/01_contexto_cuenta.md`: la cuenta, la marca, su historia, el diagnóstico y las reglas fijas.
 2. `docs/02_plan_operacion_resurreccion.md`: el plan de 4 semanas (30 nov – 27 dic 2026), el calendario, el semáforo y los ganchos.
