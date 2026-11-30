@@ -1,0 +1,273 @@
+<title>Operación Resurrección</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday con energía de juego: una misión para revivir la cuenta
+   IDEA monitor de signos vitales: la cuenta tiene el pulso plano y cada fase le devuelve latidos
+   PICTURE electrocardiograma grande: línea plana hoy, latidos que crecen fase a fase
+   COLOUR morado de marca #64158A dominante, morado profundo #351047, amarillo resaltador #FFDE3C de acento, blanco
+   TYPE Anton (titulares condensados de la cuenta) + Inter
+   LAYOUT banda morada con título y monitor a todo el ancho; debajo bandas: diagnóstico, reglas, fases con misiones, horario, arsenal, semáforo, ganchos, equipo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151318);--ink:light-dark(#1a1320,#f3eef8);--soft:light-dark(#5d5266,#b9aec4);--line:light-dark(#e6dfee,#2f2638);--panel:light-dark(#f6f1fb,#1f1926);--p:#64158A;--pd:#351047;--y:#FFDE3C;--g:#2bb673;--r:#e4473c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:10px}
+h3{font-size:24px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin-bottom:26px}
+.hero{background:var(--p);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
+.hero h1{font-size:clamp(46px,8vw,96px);text-transform:uppercase}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero p{color:#eadcf5;font-size:18px;max-width:52ch}
+.vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vital{background:var(--pd);border-radius:14px;padding:12px 14px}
+.vital b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,3.4vw,38px);color:var(--y);white-space:nowrap}
+.vital span{font-size:13px;color:#d9c6ea}
+.monitor{margin-top:28px;background:var(--pd);border-radius:22px;padding:14px 14px 8px;box-shadow:inset 0 0 0 2px #4d1d66}
+.fig{position:relative;height:clamp(220px,30vw,320px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.mon-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#d9c6ea;padding:2px 6px 6px}
+.mon-head strong{color:var(--y)}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.card .n{font-family:Anton,sans-serif;font-size:40px;color:var(--p);line-height:1;margin-bottom:6px}
+.card h3{margin-bottom:8px}
+:root[data-theme=dark] .card .n{color:#c58cf0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .n{color:#c58cf0}}
+.rules{background:var(--pd);color:#fff}
+.rules .lead{color:#d9c6ea}
+.rule{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-top:1px solid #57306e}
+.rule .k{font-family:Anton,sans-serif;font-size:44px;color:var(--y);line-height:.9}
+.rule h3{color:#fff;margin-bottom:4px}
+.rule p{color:#e2d3ef;margin:0}
+.phase{border-radius:20px;border:2px solid var(--p);overflow:hidden;background:var(--bg)}
+.phase header{background:var(--p);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.phase header h3{font-size:26px}
+.phase header small{color:var(--y);font-weight:800;white-space:nowrap}
+.phase .body{padding:16px 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--y);color:#1a1320;font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px}
+.chip.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.goal{font-size:15px;color:var(--soft);margin-bottom:10px}
+.goal b{color:var(--ink)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{border-top:1px solid var(--line)}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;font-size:15px}
+.todo input{appearance:none;flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--p);margin:0;display:grid;place-items:center;cursor:pointer}
+.todo input:checked{background:var(--p)}
+.todo input:checked::after{content:"";width:6px;height:11px;border:solid var(--y);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.todo input:checked+span{text-decoration:line-through;color:var(--soft)}
+.xp{height:12px;background:var(--panel);border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-top:12px}
+.xp i{display:block;height:100%;width:0;background:var(--y);transition:width .3s}
+.xpl{font-size:13px;color:var(--soft);margin-top:6px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid var(--line);align-items:start}
+.day .t{font-family:Anton,sans-serif;font-size:40px;color:var(--p);line-height:1;white-space:nowrap}
+:root[data-theme=dark] .day .t{color:#c58cf0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day .t{color:#c58cf0}}
+.day h3{font-size:22px;margin-bottom:4px}
+.fmt h3{margin-bottom:6px}
+.fmt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:14px}
+.fmt dt{color:var(--soft)}
+.fmt dd{margin:0;font-weight:600}
+.meter{display:flex;gap:4px;margin-top:12px;align-items:center;font-size:13px;color:var(--soft)}
+.meter i{width:22px;height:10px;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--p)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--y);color:#1a1320;margin-bottom:8px}
+.light{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.dot{width:46px;height:46px;border-radius:50%}
+.hooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hook{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+.hook button{flex:none;font:800 13px Inter,sans-serif;border:0;border-radius:10px;padding:10px 12px;background:var(--p);color:#fff;cursor:pointer;min-height:40px}
+.hook button:hover{background:var(--pd)}
+.hook button:focus-visible{outline:3px solid var(--y)}
+.team{background:var(--y);color:#1a1320}
+.team .card{background:#fff8cc;border-color:#e9cf3a;color:#1a1320}
+.team h3{font-size:28px;margin-bottom:8px}
+.team ul{margin:0;padding-left:20px}
+.team li{margin:6px 0}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g4,.g2,.hooks{grid-template-columns:minmax(0,1fr)}.vitals{grid-template-columns:repeat(3,minmax(0,1fr))}.day{grid-template-columns:76px minmax(0,1fr)}.day .t{font-size:30px}.rule{grid-template-columns:44px minmax(0,1fr)}.rule .k{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none!important}}
+</style>
+
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Operación Resurrección</h1>
+        <p>Plan de 9 semanas para devolverle el pulso a @neuroemprendimiento.ml: publicar más, probar de todo y quedarnos solo con lo que funciona.</p>
+      </div>
+      <div class="vitals">
+        <div class="vital"><b>175k</b><span>seguidores que no la ven</span></div>
+        <div class="vital"><b>&lt;1.000</b><span>vistas en 30 días</span></div>
+        <div class="vital"><b>3/día</b><span>reels en la fase de choque</span></div>
+      </div>
+    </div>
+    <div class="monitor">
+      <div class="mon-head"><span>Monitor de signos vitales · cuenta</span><span>Hoy: <strong>pulso plano</strong> → meta enero: <strong>latido estable</strong></span></div>
+      <div class="fig" id="ekg" role="img" aria-label="Electrocardiograma: línea plana hoy y latidos cada vez más altos en cada fase del plan"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Por qué está muerta</h2>
+    <p class="lead">El problema no son los 175k seguidores: es que Instagram dejó de enseñarle la cuenta a gente nueva. Estas son las cuatro causas probables.</p>
+    <div class="grid g4">
+      <div class="card"><div class="n">1</div><h3>Prueba con desconocidos</h3><p>Cada reel se enseña primero a gente que no te sigue. Si se van en los primeros 3 segundos, el reel muere ahí.</p></div>
+      <div class="card"><div class="n">2</div><h3>Repost sin sello</h3><p>Instagram ha dicho que prioriza lo original y que recomienda menos las cuentas que solo republican. Cada clip necesita algo nuestro.</p></div>
+      <div class="card"><div class="n">3</div><h3>Silencio</h3><p>Semanas con pocas señales hacen que el algoritmo olvide a quién enseñarle la cuenta. Hay que volver a entrenarlo con volumen.</p></div>
+      <div class="card"><div class="n">4</div><h3>Un solo formato</h3><p>Si siempre publicamos lo mismo, nunca sabremos qué funciona. Sin pruebas no hay datos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rules">
+  <div class="wrap">
+    <h2>Las 5 reglas del juego</h2>
+    <p class="lead">Todo lo demás sale de aquí.</p>
+    <div class="rule"><div class="k">1</div><div><h3>Volumen primero</h3><p>3 reels al día durante 2 semanas. Más intentos, más datos, más oportunidades de que uno explote.</p></div></div>
+    <div class="rule"><div class="k">2</div><div><h3>Los reels de prueba son gratis</h3><p>Se enseñan solo a no seguidores, así que no cansan a tu audiencia. Úsalos para todo lo experimental.</p></div></div>
+    <div class="rule"><div class="k">3</div><div><h3>Cada video lleva nuestro sello</h3><p>Gancho propio, subtítulos, montaje, texto. Nunca un clip pelado tal como estaba en su origen.</p></div></div>
+    <div class="rule"><div class="k">4</div><div><h3>3 segundos o nada</h3><p>El gancho va en el primer segundo: una frase que contradiga, una promesa concreta o una imagen rara.</p></div></div>
+    <div class="rule"><div class="k">5</div><div><h3>Mandan los datos</h3><p>A las 24 horas cada reel pasa por el semáforo. Lo verde se repite, lo rojo se tira sin pena.</p></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>El mapa: 4 fases</h2>
+    <p class="lead">Marca cada misión al cumplirla. La barra de cada fase se llena sola, y se guarda en este navegador.</p>
+    <div class="grid g2" id="phases"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Un día de la fase de choque</h2>
+    <p class="lead">Horas de partida pensadas para Latinoamérica. Ajústalas con Insights → Seguidores → horas más activas.</p>
+    <div id="dayplan"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>El arsenal de formatos</h2>
+    <p class="lead">Seis armas. La barra mide lo original que es cada una a ojos de Instagram: cuanto más alta, mejor reparto.</p>
+    <div class="grid g3" id="formats"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap grid g2" style="align-items:start">
+    <div>
+      <h2>Reels de prueba, paso a paso</h2>
+      <p>Al publicar un reel, activa <b>Reel de prueba</b> antes de compartir (hace falta cuenta profesional). Instagram lo enseña solo a no seguidores y a las 24 horas te muestra cómo le fue. Si funciona, lo compartes con tus seguidores con un toque; si no, nadie de tu comunidad lo vio.</p>
+      <p>Úsalos para probar ganchos distintos del mismo clip, formatos nuevos como el stickman, duraciones y temas. Publica normal solo lo que ya pasó la prueba o lo más seguro del día.</p>
+      <p class="note">Las opciones del menú pueden cambiar de nombre con las actualizaciones de Instagram.</p>
+    </div>
+    <div>
+      <h2>El semáforo de las 24 horas</h2>
+      <div id="lights"></div>
+      <p class="note">"Mediana" es el reel típico de las últimas 2 semanas. Al principio la cuenta está tan baja que cualquier subida cuenta: lo importante es comparar contra nosotros mismos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Banco de ganchos</h2>
+    <p class="lead">Fórmulas probadas en la propia cuenta y en el género. Tócalas para copiar.</p>
+    <div class="hooks" id="hooks"></div>
+  </div>
+</section>
+
+<section class="band team">
+  <div class="wrap">
+    <h2>El equipo</h2>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Claude</h3><ul>
+        <li>Busca clips y referencias con la skill <b>buscar-clips</b></li>
+        <li>Transcribe, elige el tramo exacto y lo recorta</li>
+        <li>Hace fondos F1-V, editoriales F4 y subtítulos .srt</li>
+        <li>Escribe guiones y escenas de stickman</li>
+        <li>Lee tus capturas de Insights y aplica el semáforo cada semana</li>
+      </ul></div>
+      <div class="card"><h3>Tú</h3><ul>
+        <li>Descargas y subes los audios y videos de YouTube</li>
+        <li>Haces la edición final y publicas</li>
+        <li>Activas los reels de prueba y compartes los ganadores</li>
+        <li>Respondes comentarios en la primera hora</li>
+        <li>Cada domingo mandas capturas de Insights</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const P=[
+ {n:"Fase 0 · Desfibrilador",d:"30 nov – 2 dic",vol:"0 reels · preparación",goal:"Dejar la cuenta lista y con colchón de contenido.",m:["Revisar Configuración → Estado de la cuenta: que pueda recomendarse a no seguidores","Confirmar cuenta profesional (la necesitan los reels de prueba)","Mirar en Insights qué horas y días está activa la audiencia","Renovar la bio: qué gana quien te sigue, en una línea","Dejar 9 reels terminados en el banco (3 días de ventaja)"]},
+ {n:"Fase 1 · Primer latido",d:"3 – 16 dic",vol:"3 reels/día · 2 de prueba + 1 normal",goal:"<b>Meta:</b> probar los 6 formatos y encontrar los 2 que suben.",m:["Publicar 3 reels al día, sin saltarse ninguno","Probar cada formato al menos 2 veces","Probar 2 ganchos distintos del mismo clip con reels de prueba","1 carrusel cada 2 días","3–5 historias diarias con encuestas para despertar a los seguidores","Apuntar cada reel en el registro con sus números de las 24 h"]},
+ {n:"Fase 2 · Pulso estable",d:"17 – 30 dic",vol:"2–3 reels/día · 80% ganadores",goal:"<b>Meta:</b> que el reel típico duplique al de la fase 1.",m:["Dedicar el 80% del volumen a los 2 formatos ganadores","Convertir cada ganador en serie (parte 2, mismo gancho, otro orador)","Compartir con seguidores los reels de prueba en verde","Mantener 1 experimento al día con el 20% restante","Responder todos los comentarios en la primera hora"]},
+ {n:"Fase 3 · A correr",d:"enero 2027",vol:"2 reels/día + 1 de prueba",goal:"<b>Meta:</b> ritmo que se aguante solo, sin quemarnos.",m:["Lanzar una serie semanal de stickman 100% original","Hacer 1 colaboración al mes con una cuenta afín","Revisión mensual: temas, ganchos y duraciones que ganan","Actualizar la skill buscar-clips con lo aprendido"]}];
+const key=i=>"or-"+i;
+const load=()=>{try{return JSON.parse(localStorage.getItem("or-state")||"{}")}catch(e){return {}}};
+let st=load();
+const save=()=>{try{localStorage.setItem("or-state",JSON.stringify(st))}catch(e){}};
+const ph=document.getElementById("phases");
+ph.innerHTML=P.map((p,i)=>`<article class="phase"><header><h3>${p.n}</h3><small>${p.d}</small></header><div class="body"><div class="meta"><span class="chip">${p.vol}</span></div><p class="goal">${p.goal}</p><ul class="todo">${p.m.map((t,j)=>`<li><label><input type="checkbox" id="m${i}-${j}" data-k="${i}-${j}"><span>${t}</span></label></li>`).join("")}</ul><div class="xp"><i id="xp${i}"></i></div><div class="xpl" id="xl${i}"></div></div></article>`).join("");
+const bars=()=>P.forEach((p,i)=>{const done=p.m.filter((_,j)=>st[i+"-"+j]).length;document.getElementById("xp"+i).style.width=(done/p.m.length*100)+"%";document.getElementById("xl"+i).textContent=done===p.m.length?"Fase superada":done+" de "+p.m.length+" misiones"});
+ph.querySelectorAll("input").forEach(c=>{c.checked=!!st[c.dataset.k];c.addEventListener("change",()=>{st[c.dataset.k]=c.checked;save();bars();draw()})});
+bars();
+
+const D=[["7:00","Reel de prueba","F1-V audio motivacional sobre fondo. Lo de siempre de la cuenta, con un gancho nuevo."],["13:00","Reel normal","El más seguro del día: un ganador de la semana o una entrevista F5 de 30 segundos."],["20:30","Reel de prueba","El experimento: stickman, editorial F4, archivo o un tema nuevo."],["Todo el día","Historias y comentarios","3–5 historias con encuestas y preguntas. Responder comentarios en la primera hora de cada reel."]];
+document.getElementById("dayplan").innerHTML=D.map(d=>`<div class="day"><div class="t">${d[0]}</div><div><h3>${d[1]}</h3><p>${d[2]}</p></div></div>`).join("");
+
+const F=[["F1-V","Audio motivacional + fondo","Lo que la cuenta ya sabe hacer. Rápido de producir.","1–2 al día","Claude: fondo y tramo · Tú: audio y edición",3],["F4","Editorial","Texto clásico verificado, zoom y resaltado amarillo. Muy guardable.","3 a la semana","Claude: video completo",5],["F5","Entrevista 30 s","Una idea completa de un experto, con subtítulos y gancho propios.","1 al día","Tú: descargar · Claude: corte y subtítulos",2],["F2/F3","Archivo vintage","Declaraciones históricas en cuadro o vertical. Da autoridad.","2 a la semana","Claude: búsqueda y corte",2],["F6","Stickman","Comparaciones animadas propias: disciplina vs. motivación. Lo más original.","2–3 a la semana en prueba","Claude: guion y escenas · Producción por definir",5],["Carrusel","Ideas en láminas","5–7 láminas con una idea por lámina. Se guarda y se comparte.","1 cada 2 días","Claude: textos y diseño",5]];
+document.getElementById("formats").innerHTML=F.map(f=>`<div class="card fmt"><span class="tag">${f[0]}</span><h3>${f[1]}</h3><p>${f[2]}</p><dl><dt>Ritmo</dt><dd>${f[3]}</dd><dt>Quién</dt><dd>${f[4]}</dd></dl><div class="meter">${[1,2,3,4,5].map(k=>`<i class="${k<=f[5]?"on":""}"></i>`).join("")}<span>&nbsp;originalidad</span></div></div>`).join("");
+
+const L=[["var(--g)","Verde: repetir","Al menos el doble de vistas que la mediana, o muchos compartidos y guardados. Compártelo con seguidores y haz la parte 2."],["var(--y)","Amarillo: retocar","Entre la mediana y el doble. Cambia el gancho o el primer plano y vuelve a probarlo."],["var(--r)","Rojo: descartar","Por debajo de la mediana, o la gente se va antes de 3 segundos. Fuera ese tema o formato esta semana."]];
+document.getElementById("lights").innerHTML=L.map(l=>`<div class="light"><div class="dot" style="background:${l[0]}"></div><div><h3>${l[1]}</h3><p>${l[2]}</p></div></div>`).join("");
+
+const H=["Te han mentido sobre el dinero…","Si haces todo tú solo, no eres responsable: te estás limitando.","Cómo ser un emprendedor exitoso en 60 segundos.","Séneca lo escribió hace 2.000 años y sigue siendo verdad:","Tu cerebro te engaña cada vez que…","Deja de hacer esto si quieres crecer.","La diferencia entre los que lo logran y los que no:","Nadie te explica esto cuando empiezas a emprender."];
+const hk=document.getElementById("hooks");
+hk.innerHTML=H.map((h,i)=>`<div class="hook"><span>${h}</span><button type="button" data-i="${i}">Copiar</button></div>`).join("");
+hk.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(H[b.dataset.i]);b.textContent="Copiado"}catch(err){b.textContent="Selecciónalo"}setTimeout(()=>b.textContent="Copiar",1500)});
+
+const s=document.getElementById("ekg");
+function draw(){
+ const W=s.clientWidth,H2=s.clientHeight,base=H2*0.6,lab=H2-12;
+ const flat=W*0.16,seg=(W-flat-10)/4;
+ const prog=P.map((p,i)=>p.m.filter((_,j)=>st[i+"-"+j]).length/p.m.length);
+ let d=`M0 ${base} L${flat} ${base}`;
+ const marks=[];
+ for(let k=0;k<4;k++){
+  const x0=flat+k*seg,amp=H2*(0.12+0.12*k);
+  const beats=k+1,bw=seg/beats;
+  for(let b=0;b<beats;b++){const x=x0+b*bw;
+   d+=` L${x+bw*.3} ${base} L${x+bw*.38} ${base+amp*.25} L${x+bw*.46} ${base-amp} L${x+bw*.54} ${base+amp*.45} L${x+bw*.62} ${base} L${x+bw} ${base}`;}
+  marks.push([x0,k]);
+ }
+ const names=W<560?["F0","F1","F2","F3"]:["Desfibrilador","Primer latido","Pulso estable","A correr"];
+ let g="";
+ for(let y=20;y<H2-24;y+=24)g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#4d1d66" stroke-width="1"/>`;
+ marks.forEach(([x,k])=>{g+=`<line x1="${x}" x2="${x}" y1="8" y2="${H2-26}" stroke="#7a3d99" stroke-dasharray="3 5"/><text x="${x+6}" y="${lab}" fill="${prog[k]===1?"#FFDE3C":"#d9c6ea"}" font-size="13" font-family="Inter" font-weight="${prog[k]===1?800:600}">${names[k]}${prog[k]===1?" ✓":""}</text>`});
+ g+=`<text x="4" y="${base-12}" fill="#d9c6ea" font-size="13" font-family="Inter">hoy</text>`;
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H2}" aria-hidden="true">${g}<path d="${d}" fill="none" stroke="#FFDE3C" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" class="pulse" style="stroke-dasharray:${W*4};stroke-dashoffset:${W*4};animation:ekg 3s ease-out forwards"/></svg><style>@keyframes ekg{to{stroke-dashoffset:0}}</style>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
