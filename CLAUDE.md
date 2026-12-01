@@ -5,6 +5,7 @@ Esta carpeta sirve para revivir la cuenta de Instagram **@neuroemprendimiento.ml
 1. `docs/01_contexto_cuenta.md`: la cuenta, la marca, su historia, el diagnóstico y las reglas fijas.
 2. `docs/02_plan_operacion_resurreccion.md`: el plan de 4 semanas (30 nov – 27 dic 2026), el calendario, el semáforo y los ganchos.
 3. `docs/03_formatos_de_video.md`: los formatos, el personaje (las 3 ideas), el material ya producido y los pendientes.
+4. `docs/04_plan_primeros_9_reels.md`: los 9 reels de reserva para el 3, 4 y 5 de diciembre.
 
 ## Reglas rápidas
 - Responder en español. La usuaria hace la edición final; Claude busca, planifica, transcribe, corta tramos, hace fondos, editoriales y `.srt` **solo cuando ella lo pide**.
